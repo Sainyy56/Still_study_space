@@ -22,6 +22,10 @@ app.mount("/static", StaticFiles(directory=C.ROOT / "static"), name="static")
 def home():
     return FileResponse(C.ROOT / "static/index.html")
 
+@app.get("/study")
+def study():
+    return FileResponse(C.ROOT / "static/study.html")
+
 @app.get("/topics")
 def list_topics():
     return store.topics()

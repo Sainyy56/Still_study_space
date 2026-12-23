@@ -19,3 +19,23 @@
 .stream-option{display:inline-flex;align-items:center;gap:5px;margin-right:auto;cursor:pointer;font-size:11px}
 .stream-option input{accent-color:#85709f;width:14px;height:14px;margin:0}
 .live-draft .tag{color:#8c6c43}
+/* Dedicated chapter workspace: home handles chapter selection and initial upload. */
+.back-home{display:flex;align-items:center;color:#6e5c80;font-size:12px;margin:0 8px 18px;padding:7px 0}
+.back-home:hover{color:#493858}
+.drop[hidden]{display:none}
+.welcome h2{font-size:clamp(35px,3.3vw,48px);letter-spacing:-1.7px}
+.welcome .orb{width:86px;height:86px;margin-bottom:20px}
+.welcome .orb span{font-size:36px}
+.welcome .intro{max-width:420px}
+@media(max-width:560px){.back-home{margin:0 0 8px;padding:4px 0}.welcome h2{font-size:35px}}
+/* Fit the chapter starter and the suggested questions above the composer. */
+.sidebar .brand{margin-bottom:15px}
+.sidebar .back-home{margin-bottom:10px}
+.sidebar>.eyebrow{margin-top:24px}
+.sidebar-bottom{padding-top:16px}
+.welcome{padding:0 0 12px}
+.welcome .orb{width:72px;height:72px;margin:0 auto 13px}
+.welcome h2{margin:10px 0 12px}
+.welcome .intro{margin-bottom:18px}
+.welcome .suggestions{margin-top:12px}
+@media(max-width:560px){.sidebar .brand{margin-bottom:8px}.sidebar .back-home{margin-bottom:6px}}

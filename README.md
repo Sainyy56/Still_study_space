@@ -53,7 +53,7 @@ Apple Vision OCR using the Swift command-line tools.
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Open [Still Tutor](http://127.0.0.1:8000), upload a chapter, wait for indexing, and ask a question.
+Open [Still Tutor](http://127.0.0.1:8000). On the landing page, upload a PDF or choose an indexed chapter from your library. The selected chapter opens in a dedicated [study workspace](http://127.0.0.1:8000/study) for questions, diagrams and source excerpts. Use Study home to return to the library.
 The first model response may be slower while the model loads.
 Interactive Swagger UI: [API documentation](http://127.0.0.1:8000/docs).
 
@@ -290,9 +290,9 @@ Streaming failures after the response starts are reported as NDJSON error events
 python -m unittest discover -s tests -v
 ```
 
-**39/39 automated tests passed** on Python 3.12 on 23 December 2026. These cover chunking,
+**40/40 automated tests passed** on Python 3.12 on 23 December 2026. These cover chunking,
 PDF and API validation, retrieval, refusal, persistent storage, verifier failures,
-figure extraction, mocked OCR and both streaming modes. Many model interactions are mocked;
+figure extraction, mocked OCR, both streaming modes and separate landing/workspace routes. Many model interactions are mocked;
 these tests measure engineering behavior, not real-model answer accuracy.
 
 ### Golden-set benchmark

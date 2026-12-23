@@ -1,12 +1,70 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Still — study at your pace</title><link rel="stylesheet" href="/static/style.css?v=live-2"></head>
-<body><div class="shell">
-<aside class="sidebar"><a class="brand" href="/"><span class="logo">✳</span><span>still<span class="period">.</span><small>STUDY SPACE</small></span></a>
-<button id="uploadBtn" class="primary wide"><span>＋</span> New chapter</button><input id="file" type="file" accept=".pdf,application/pdf" hidden>
-<h2 class="eyebrow">YOUR LIBRARY</h2><div id="library" class="library"><p class="quiet">No chapters yet.</p></div>
-<div class="sidebar-bottom"><div class="local-card"><span class="status-dot" id="dot"></span><div><b id="modelStatus">Checking local AI</b><small id="modelDetail">Ollama · private on-device</small></div></div><a class="api-link" href="/docs" target="_blank" rel="noopener">API documentation ↗</a></div></aside>
-<main><header><div><p class="eyebrow">LEARNING WORKSPACE</p><h1 id="chapterTitle">Your study space</h1></div><button id="clearBtn" class="subtle" title="Clear current conversation">↻ &nbsp; New chat</button></header>
-<section id="conversation" aria-live="polite"><div id="welcome" class="welcome"><div class="orb"><span>✳</span></div><p class="eyebrow accent">YOUR PERSONAL AI TUTOR</p><h2>Make room<br>for <i>understanding.</i></h2><p class="intro">A quiet space to explore your chapter, ask questions, and see the ideas come to life.</p><div id="drop" class="drop"><div class="document-icon">▤</div><div><b>Drop a chapter here</b><small>PDF files · up to 20 MB</small></div><button class="soft" id="browseBtn">Browse files</button></div><div id="suggestions" class="suggestions" hidden><button>How is sound produced?</button><button>Explain compression and rarefaction</button><button>What is an echo?</button></div></div></section>
-<div class="composer-wrap"><p id="notice" role="status"></p><div class="answer-options"><label class="stream-option" title="Show the draft as the model generates it, then check it against the chapter."><input type="checkbox" id="liveDraft" checked> Live draft</label><label for="mode">Explanation style</label><select id="mode"><option value="standard">Quick answer</option><option value="detailed">Step-by-step</option></select></div><form id="form" class="composer"><textarea id="question" maxlength="500" rows="1" placeholder="Ask anything about your chapter..." disabled></textarea><button class="send" id="send" disabled aria-label="Send question">↑</button></form><div class="composer-footer"><span>✳ &nbsp; Answers grounded in your chapter</span><span id="count">0 / 500</span></div></div></main>
-<aside class="insight"><div class="insight-top"><p class="eyebrow">CHAPTER INSIGHTS</p><h2>Study companion</h2></div><div class="panel chapter-panel"><div class="chapter-art"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div><div class="chapter-glyph">◉</div></div><h3 id="activeName">Ready when you are</h3><p id="activeMeta">Upload a chapter to begin.</p><div class="metrics"><div><strong id="pages">—</strong><small>Pages</small></div><div><strong id="chunks">—</strong><small>Sections</small></div></div></div><div class="panel"><div class="panel-title"><h3>Relevant diagram</h3><span>◫</span></div><div id="diagram" class="empty-diagram"><span>◇</span><p>Diagrams appear here when they match an answer.</p></div></div><div class="panel source-panel"><div class="panel-title"><h3>Source excerpts</h3><span>≋</span></div><div id="sources"><p class="quiet">Ask a question to see which pages support your answer.</p></div></div><p class="privacy-note">◈ &nbsp; Your document stays on this device.</p></aside>
-</div><script src="/static/app.js?v=live-2"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f0ebe5">
+  <title>Still — your study space</title>
+  <link rel="stylesheet" href="/static/landing.css?v=2">
+</head>
+<body>
+  <div class="home-shell">
+    <header class="home-header">
+      <a class="home-brand" href="/" aria-label="Still study home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>still<span class="brand-dot">.</span><small>STUDY SPACE</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#library">My library</a>
+        <span class="ai-status" role="status"><span id="healthDot" class="health-dot"></span><span id="healthText">Checking local AI</span></span>
+      </nav>
+    </header>
+
+    <main class="home-main">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <h1 id="heroTitle">Make room for<br><em>understanding.</em></h1>
+          <p>Turn your textbook into a quiet, personal study space. Ask questions, discover diagrams, and understand your chapter at your own pace.</p>
+          <a id="resumeLink" class="resume-link" href="#library">Explore your library <span aria-hidden="true">↘</span></a>
+          <div class="local-note"><span class="lock-icon" aria-hidden="true">◈</span> Private by design. Your documents stay on this device.</div>
+        </div>
+
+        <div class="upload-card">
+          <div class="card-inner">
+            <div class="book-scene" aria-hidden="true">
+              <div class="book-halo"></div>
+              <div class="book-shadow"></div>
+              <div class="book book-back"></div>
+              <div class="book book-front">
+                <div class="book-spine"></div>
+                <div class="book-detail"><span class="book-star">✳</span><span class="book-rule"></span><span class="book-rule short"></span></div>
+              </div>
+            </div>
+            <h2>Start a new chapter</h2>
+            <p>Upload a PDF and let Still prepare it for your study session.</p>
+            <input type="file" id="chapterFile" accept=".pdf,application/pdf" hidden>
+            <div id="dropZone" class="upload-zone">
+              <button id="chooseFile" class="upload-button" type="button"><span aria-hidden="true">＋</span> Upload chapter</button>
+              <span class="drop-hint">or drag a PDF here · up to 20 MB</span>
+            </div>
+            <p id="uploadStatus" class="upload-status" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="library" class="library-section" aria-labelledby="libraryTitle">
+        <div class="section-header">
+          <div><h2 id="libraryTitle">Your library</h2><p>Pick a chapter to start asking questions.</p></div>
+          <span id="chapterCount" class="chapter-count"></span>
+        </div>
+        <div id="chapterGrid" class="chapter-grid" aria-live="polite">
+          <p class="empty-library">Loading your chapters…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer"><span>Study at your own pace.</span><a href="/docs">API documentation ↗</a></footer>
+  </div>
+  <script src="/static/landing.js?v=1"></script>
+</body>
+</html>

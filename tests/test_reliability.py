@@ -75,6 +75,16 @@ class ApiTests(unittest.TestCase):
         self.patch=patch.object(C,"DATA",Path(self.temp.name));self.patch.start();self.addCleanup(self.patch.stop)
         self.client=TestClient(app)
 
+    def test_home_and_study_routes_are_distinct(self):
+        home = self.client.get("/")
+        study = self.client.get("/study?topic=123456abcdef")
+        self.assertEqual(home.status_code, 200)
+        self.assertEqual(study.status_code, 200)
+        self.assertIn('id="chapterGrid"', home.text)
+        self.assertNotIn('id="question"', home.text)
+        self.assertIn('id="question"', study.text)
+        self.assertIn('href="/"', study.text)
+
     def test_wrong_id_and_missing(self):
         self.assertEqual(self.client.post("/chat",json={"topicId":"../etc","question":"sound"}).status_code,400)
         self.assertEqual(self.client.post("/chat",json={"topicId":"123456abcdef","question":"sound"}).status_code,404)
