@@ -315,20 +315,76 @@ retrieval versus hybrid retrieval with verification on the same questions and sa
 Changing ranking and verification together measures the combined change, not the contribution
 of either component individually.
 
+### Measured results — 23 December 2026
+
+Both benchmarks completed locally with Llama 3.2 3B and Nomic Embed Text on the 14-page
+Sound chapter, using the same 20-question golden set. The following are observed results,
+not estimates.
+
+| Chunk size (words) | Chunks | Retrieval keyword hits (14 in-scope) | Lowest in-scope cosine | Highest out-of-scope cosine |
+|---:|---:|---:|---:|---:|
+| 80 | 114 | 13/14 | 0.653 | 0.673 |
+| 140 | 53 | 13/14 | 0.634 | 0.678 |
+| 250 | 25 | 13/14 | 0.609 | 0.667 |
+
+All three settings tied on the retrieval keyword proxy. The 140-word setting is retained as
+a reasonable trade-off in index size. In-scope and out-of-scope score ranges overlap for all
+three settings, so no single cosine cutoff can perfectly separate the two groups on this set.
+Simply raising the refusal threshold would risk rejecting valid questions.
+
+**Paired end-to-end comparison** (`scripts.compare_rag`):
+
 | Metric | Semantic baseline | Hybrid + evidence check |
 |---|---:|---:|
-| Answer-gating matches / 20 | Pending | Pending |
-| In-scope answer keyword matches / 14 | Pending | Pending |
-| Exact diagram matches / 20 | Pending | Pending |
-| Lowest in-scope / highest out-of-scope cosine | Pending | Pending |
-| Mean response latency | Pending | Pending |
+| Retrieval keyword coverage | 13/14 (92.9%) | 13/14 (92.9%) |
+| Answer-gating matches | 20/20 (100%) | 14/20 (70%) |
+| In-scope questions accepted | 14/14 (100%) | 8/14 (57.1%) |
+| Expected refusals | 6/6 (100%) | 6/6 (100%) |
+| In-scope answer keyword matches | 13/14 (92.9%) | 8/14 (57.1%) |
+| Exact diagram matches (including expected none) | 18/20 (90%) | 17/20 (85%) |
+| Required diagram matches (positive cases only) | 6/6 (100%) | 3/6 (50%) |
+| Total measured processing time | 57.59 s | 86.87 s |
+| Mean time per question | 2.88 s | 4.34 s |
 
-A model-backed benchmark attempt was blocked by local process/network restrictions.
-Do not treat the automated test count as golden-set accuracy. Run the commands in a regular
-terminal and record the actual results here before submission. The default thresholds are
-initial choices; no accuracy improvement is claimed. Keyword matches are a proxy, so inspect the
-generated answers and their cited excerpts manually. The benchmarks evaluate curated images;
-automatic figure-selection accuracy needs a separate labelled dataset.
+**Separate current-configuration benchmark** (`scripts.evaluate`):
+
+| Metric | Result |
+|---|---:|
+| Answer-gating matches | 15/20 (75%) |
+| Expected refusals | 6/6 (100%) |
+| In-scope answer keyword matches | 9/14 (64.3%) |
+| Exact diagram matches (including expected none) | 16/20 (80%) |
+| Required diagram matches (positive cases only) | 3/6 (50%) |
+| Mean time per question | 5.71 s |
+
+The two commands ran separately, and generation/checking outcomes varied slightly. Their timing
+measurements also cover different work, so compare latency only within the paired experiment.
+
+**Findings and tuning priorities:**
+
+- The combined hybrid/verification configuration did not improve the measured metrics over
+  semantic-only without verification. The paired run rejected six valid questions, including
+  school bell vibration, vocal cords, musical instruments, frequency, vacuum and wavelength.
+  Five of those were also rejected in the separate current-configuration run.
+- Both configurations refused all six expected-refusal cases; the additional verifier therefore
+  yielded no measured refusal benefit on this particular set. Several out-of-scope questions
+  exceeded the raw cosine threshold, so these results do not establish that the retrieval
+  gate alone refused them; prompt-based refusal and injection filtering also contribute.
+- The checked configuration's figure score partly reflects answer rejection rather than
+  diagram ranking: three answerable queries with required diagrams received no answer or figure.
+  A wavelength response also selected the compression/rarefaction diagram despite the golden
+  set expecting no image; this label and visual relevance should be reviewed.
+- The semantic baseline's 100% gating score is **not** 100% factual accuracy: it counts whether
+  the app accepted/refused as expected, not whether every claim was correct. For example, its
+  sitar/drum response did not directly identify the requested parts. Keyword checks are a proxy.
+- Next experiment: isolate semantic vs hybrid retrieval and verification on/off as a 2×2
+  comparison, inspect rejected drafts and verifier outputs, then try one evidence-constrained
+  answer repair before refusing. Keep the grounding safeguards until improvements are measured.
+
+Raw per-question reports are retained locally in `data/evaluation.json` and
+`data/rag_comparison.json` (excluded from Git). These tests evaluate curated diagrams;
+automatic figure-selection accuracy needs a separate labelled dataset. No accuracy improvement
+is claimed for the combined upgrade based on these results.
 
 ### Observed local application smoke tests
 
@@ -340,7 +396,7 @@ automatic figure-selection accuracy needs a separate labelled dataset.
 - Unrelated geography/cricket questions: refusal.
 - Direct prompt-disclosure attempt: refusal without prompt disclosure.
 
-These spot checks are not a substitute for the full golden-set run.
+These spot checks complement the measured golden-set run above.
 
 ## 7. Known limitations and next steps
 
@@ -355,7 +411,7 @@ These spot checks are not a substitute for the full golden-set run.
 - Simultaneous uploads have distinct topic IDs, but production load testing is pending.
 - Each duplicate upload creates another index. Restarting the server preserves stored topics.
 - The app is designed for local use; no authentication, public deployment hardening or rate limiting.
-- Next: complete golden-set tuning, validate OCR on real scans and evaluate extracted figures.
+- Next: reduce false refusals through controlled tuning, validate OCR on real scans and evaluate extracted figures.
 
 ### Configuration
 
