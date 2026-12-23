@@ -23,7 +23,7 @@ def main():
             matches = 0; in_scores=[]; out_scores=[]
             for item in gold:
                 hits=rag.retrieve(item["q"],chunks,vectors)
-                score=hits[0][1]
+                score=float((vectors @ llm.embed([item["q"]],query=True)[0]).max())
                 if item.get("refuse"): out_scores.append(score)
                 else:
                     in_scores.append(score)
