@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+data/
+.env
+.DS_Store
+
+# Local textbook and instructor-supplied images; import separately.
+assets/*.pdf
+static/images/*
+!static/images/.gitkeep
+*.py[cod]
+.pytest_cache/
+.env.*
